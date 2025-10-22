@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>    
+    <link rel="canonical" href="{{ config.url }}{{ page.url }}">
+    <link rel="stylesheet" href="/css/styles.css" />
+
+    <title>{% if title and title != 'Home' %}{{title}} - {% endif %}{{ config.siteTitle }}</title>
+
+    <!-- Icons -->
+    <link rel="shortcut icon" type="image/png" href="/images/schappet_logo-x16.png" sizes="16x16" />
+    <link rel="shortcut icon" type="image/png" href="/images/schappet_logo-x32.png" sizes="32x32" />
+    <link rel="shortcut icon" type="image/png" href="/images/schappet_logo-x64.png" sizes="64x64" />
+    <link rel="shortcut icon" type="image/png" href="/images/schappet_logo-x256.png" sizes="256x256" />
+    <link rel="apple-touch-icon" type="image/png" href="/images/schappet_logo-x256.png" />
+
+    <!-- Meta -->
+    <meta name="description" content="{% if description %}{{ description }}{% else %}{{ config.description }}{% endif %}">
+    <meta name="keywords" content="{% if keywords %}{{ keywords }}{% else %}{{ config.keywords }}{% endif %}">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <!-- Facebook -->
+    <meta property="og:title" content="{% if (title != 'Home') %}{{title}} - {% endif %}{{ config.siteTitle }}">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="{% if description %}{{ description }}{% else %}{{ config.description }}{% endif %}">
+    <meta property="og:url" content="{{ config.url }}{{ page.url }}">
+    <meta property="og:image" content="{% if image %}{{ image }}{% else %}{{ config.image }}{% endif %}">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="{{ card }}">
+    <meta name="twitter:site" content="{{ twitter }}">
+    <meta name="twitter:title" content="{% if (title != 'Home') %}{{title}} - {% endif %}{{ config.siteTitle }}">
+    <meta name="twitter:description" content="{% if description %}{{ description }}{% else %}{{ config.description }}{% endif %}">
+    <meta name="twitter:creator" content="{{ twitter }}">
+    <meta name="twitter:image" content="{{ config.url }}{{ page.url }}">
+    <meta name="twitter:domain" content="{% if image %}{{ image }}{% else %}{{ config.image }}{% endif %}">
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --pagefind-ui-primary: #eeeeee;
+      --pagefind-ui-text: #eeeeee;
+      --pagefind-ui-background: #152028;
+      --pagefind-ui-border: #152028;
+      --pagefind-ui-tag: #152028;
+    }
+  }
+</style>
+
+  </head>
+  <body>
+<header>
+<nav class="flex items-center justify-between p-4 border-b border-gray-200">
+  <!-- Left: Site name -->
+  <div>
+    <a href="/" class="text-lg font-semibold text-gray-800 hover:text-gray-600 transition">
+      Schappet.com
+    </a>
+  </div>
+
+  <!-- Center: Page title -->
+  <div class="text-center flex-1">
+    <h1 class="text-base font-medium text-gray-700">{% if (title != 'Home') %}{{title}}{% endif %}</h1>
+  </div>
+
+  <!-- Right: Links -->
+  <div class="space-x-4">
+    
+    <a href="/blog/0" class="text-gray-700 hover:text-gray-500 transition">Blog</a>
+    <a href="/projects" class="text-gray-700 hover:text-gray-500 transition">Projects</a>
+  </div>
+</nav>
+</header>
+    <div>
+			{{ content | safe }}
+    </div>
+		
+    <footer class="mt-0 text-center text-base text-gray-500">
+      <div id="search" class="search"></div>
+        <script src="/pagefind/pagefind-ui.js" onload="new PagefindUI({ element: '#search', showImages: false });"></script>
+      <p>&copy; {{ '' | year }} - <a href="{{ config.url }}">{{ config.siteTitle }}</a> | <a href="/sitemap.xml" class="text-indigo-500">Site Map</a></p>
+			<p class="pt-1 text-sm">Made with ❤️ by <a href="https://t.me/+8u_ZelfTL_dmZTU5" target="_blank" class="text-pink-500">Subcribe for notification updates from Schappet</a></p>
+    </footer>
+  </body>
+</html>

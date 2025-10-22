@@ -1,0 +1,9 @@
+{
+  "siteTitle": "Home to my musings",
+  "url": "https://www.schappet.com",
+  "description": "A personal blog about technology, programming, and life.",
+  "keywords": "eleventy, 11ty, tailwind, tailwindcss, css, ssg",
+  "image": "https://www.11ty.dev/img/built/IdthKOzqFA-350.avif",
+  "twitter": "@jschappet",
+  "card": "summary"
+}

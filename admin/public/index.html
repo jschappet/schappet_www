@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Local Markdown Editor</title>
+    <style>
+      body { font-family: sans-serif; display: flex; height: 100vh; margin: 0; }
+      aside { width: 200px; border-right: 1px solid #ccc; padding: 10px; overflow-y: auto; }
+      main { flex: 1; display: flex; flex-direction: column; padding: 10px; }
+      textarea { flex: 1; width: 100%; font-family: monospace; margin-top: 10px; }
+      button { margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h3>Files</h3>
+      <ul id="fileList"></ul>
+    </aside>
+    <main>
+      <h3 id="fileTitle">Select a file</h3>
+      <textarea id="editor"></textarea>
+      <button id="saveBtn">Save</button>
+    </main>
+
+    <script type="module">
+      const fileList = document.getElementById("fileList");
+      const editor = document.getElementById("editor");
+      const title = document.getElementById("fileTitle");
+      const saveBtn = document.getElementById("saveBtn");
+      let currentSlug = null;
+      let currentFront = {};
+
+      // Load list of directories
+      fetch("/api/files").then(r => r.json()).then(files => {
+        files.forEach(f => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          li.style.cursor = "pointer";
+          li.onclick = () => loadFile(f);
+          fileList.appendChild(li);
+        });
+      });
+
+      async function loadFile(slug) {
+        const res = await fetch(`/api/file/${slug}`);
+        const file = await res.json();
+        title.textContent = slug;
+        editor.value = file.content;
+        currentSlug = slug;
+        currentFront = file.data;
+      }
+
+      saveBtn.onclick = async () => {
+        if (!currentSlug) return alert("Select a file first");
+        const res = await fetch(`/api/file/${currentSlug}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: editor.value, data: currentFront })
+        });
+        if (res.ok) alert("Saved!");
+      };
+    </script>
+  </body>
+</html>
